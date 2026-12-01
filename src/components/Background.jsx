@@ -1,68 +1,56 @@
-import React, { useEffect, useRef } from "react"
+import React, { useEffect, useRef } from "react";
 
+/* Fixed HUD backdrop: perspective grid floor, cyan nebula glows,
+ * and a soft spotlight that follows the cursor. */
 const AnimatedBackground = () => {
-	const blobRefs = useRef([])
-	const initialPositions = [
-		{ x: -4, y: 0 },
-		{ x: -4, y: 0 },
-		{ x: 20, y: -8 },
-		{ x: 20, y: -8 },
-	]
+  const spot = useRef(null);
 
-	useEffect(() => {
-		let currentScroll = 0
-		let requestId
+  useEffect(() => {
+    let raf;
+    let x = window.innerWidth / 2;
+    let y = window.innerHeight / 3;
+    let tx = x;
+    let ty = y;
+    const move = (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+    };
+    const loop = () => {
+      x += (tx - x) * 0.08;
+      y += (ty - y) * 0.08;
+      if (spot.current) spot.current.style.transform = `translate3d(${x - 300}px, ${y - 300}px, 0)`;
+      raf = requestAnimationFrame(loop);
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    raf = requestAnimationFrame(loop);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
-		const handleScroll = () => {
-			const newScroll = window.pageYOffset
-			const scrollDelta = newScroll - currentScroll
-			currentScroll = newScroll
+  return (
+    <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden bg-[#01060d]">
+      {/* nebula glows */}
+      <div className="absolute -top-40 -left-40 w-[42rem] h-[42rem] rounded-full bg-cyan-500/10 blur-[140px] animate-blob" />
+      <div className="absolute top-1/3 -right-40 w-[36rem] h-[36rem] rounded-full bg-blue-600/10 blur-[140px] animate-blob animation-delay-2000" />
+      <div className="absolute -bottom-40 left-1/4 w-[30rem] h-[30rem] rounded-full bg-sky-500/10 blur-[140px] animate-blob animation-delay-4000" />
 
-			blobRefs.current.forEach((blob, index) => {
-				const initialPos = initialPositions[index]
+      {/* flat hud grid */}
+      <div className="absolute inset-0 hud-grid opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
 
-				// Calculating movement in both X and Y direction
-				const xOffset = Math.sin(newScroll / 100 + index * 0.5) * 340 // Horizontal movement
-				const yOffset = Math.cos(newScroll / 100 + index * 0.5) * 40 // Vertical movement
+      {/* perspective floor grid */}
+      <div className="absolute inset-x-0 bottom-0 h-[45vh] [perspective:600px] opacity-40 [mask-image:linear-gradient(to_top,black,transparent)]">
+        <div className="absolute inset-0 origin-bottom [transform:rotateX(70deg)] hud-grid-floor animate-grid-move" />
+      </div>
 
-				const x = initialPos.x + xOffset
-				const y = initialPos.y + yOffset
+      {/* cursor spotlight */}
+      <div
+        ref={spot}
+        className="absolute top-0 left-0 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.10),transparent_60%)] will-change-transform"
+      />
+    </div>
+  );
+};
 
-				// Apply transformation with smooth transition
-				blob.style.transform = `translate(${x}px, ${y}px)`
-				blob.style.transition = "transform 1.4s ease-out"
-			})
-
-			requestId = requestAnimationFrame(handleScroll)
-		}
-
-		window.addEventListener("scroll", handleScroll)
-		return () => {
-			window.removeEventListener("scroll", handleScroll)
-			cancelAnimationFrame(requestId)
-		}
-	}, [])
-
-	return (
-		<div className="fixed inset-0 ">
-			<div className="absolute inset-0">
-				<div
-					ref={(ref) => (blobRefs.current[0] = ref)}
-					className="absolute top-0 -left-4 md:w-96 md:h-96 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 md:opacity-20 "></div>
-				<div
-					ref={(ref) => (blobRefs.current[1] = ref)}
-					className="absolute top-0 -right-4 w-96 h-96 bg-cyan-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 md:opacity-20 hidden sm:block"></div>
-				<div
-					ref={(ref) => (blobRefs.current[2] = ref)}
-					className="absolute -bottom-8 left-[-40%] md:left-20 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 md:opacity-20 "></div>
-					<div
-					ref={(ref) => (blobRefs.current[3] = ref)}
-					className="absolute -bottom-10 right-20 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 md:opacity-10 hidden sm:block"></div>
-			</div>
-			<div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f10_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f10_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-		</div>
-	)
-}
-
-export default AnimatedBackground
-
+export default AnimatedBackground;

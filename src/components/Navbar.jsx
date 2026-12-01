@@ -69,9 +69,9 @@ const Navbar = () => {
         <nav
         className={`fixed w-full top-0 z-50 transition-all duration-500 ${
             isOpen
-                ? "bg-[#030014] opacity-100"
+                ? "bg-[#01060d] opacity-100"
                 : scrolled
-                ? "bg-[#030014]/50 backdrop-blur-xl"
+                ? "bg-[#01060d]/60 backdrop-blur-xl border-b border-cyan-300/10"
                 : "bg-transparent"
         }`}
     >
@@ -82,9 +82,13 @@ const Navbar = () => {
                     <a
                         href="#Home"
                         onClick={(e) => scrollToSection(e, "#Home")}
-                        className="text-xl font-bold bg-gradient-to-r from-[#a855f7] to-[#6366f1] bg-clip-text text-transparent"
+                        className="group flex items-center gap-2.5 font-orbitron text-lg font-black tracking-[0.25em] text-white"
                     >
-                        Shawn
+                        <span className="relative flex h-6 w-6 items-center justify-center rounded-full border-2 border-cyan-300/70 shadow-[0_0_12px_rgba(34,211,238,0.6)]">
+                            <span className="absolute inset-0.5 rounded-full border border-dashed border-cyan-300/60 animate-[spin_4s_linear_infinite]" />
+                            <span className="h-2 w-2 rounded-full bg-cyan-100 shadow-[0_0_10px_3px_rgba(34,211,238,0.9)] group-hover:scale-125 transition-transform" />
+                        </span>
+                        SHAWN
                     </a>
                 </div>
 
@@ -96,19 +100,19 @@ const Navbar = () => {
                                 key={item.label}
                                 href={item.href}
                                 onClick={(e) => scrollToSection(e, item.href)}
-                                className="group relative px-1 py-2 text-sm font-medium"
+                                className="group relative px-1 py-2 font-hud text-sm font-semibold uppercase tracking-[0.25em]"
                             >
                                 <span
                                     className={`relative z-10 transition-colors duration-300 ${
                                         activeSection === item.href.substring(1)
-                                            ? "bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent font-semibold"
-                                            : "text-[#e2d3fd] group-hover:text-white"
+                                            ? "bg-gradient-to-r from-[#22d3ee] to-[#3b82f6] bg-clip-text text-transparent font-semibold"
+                                            : "text-[#cffafe] group-hover:text-white"
                                     }`}
                                 >
                                     {item.label}
                                 </span>
                                 <span
-                                    className={`absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] transform origin-left transition-transform duration-300 ${
+                                    className={`absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#22d3ee] to-[#3b82f6] transform origin-left transition-transform duration-300 ${
                                         activeSection === item.href.substring(1)
                                             ? "scale-x-100"
                                             : "scale-x-0 group-hover:scale-x-100"
@@ -123,7 +127,7 @@ const Navbar = () => {
                 <div className="md:hidden">
                     <button
                         onClick={() => setIsOpen(!isOpen)}
-                        className={`relative p-2 text-[#e2d3fd] hover:text-white transition-transform duration-300 ease-in-out transform ${
+                        className={`relative p-2 text-[#cffafe] hover:text-white transition-transform duration-300 ease-in-out transform ${
                             isOpen ? "rotate-90 scale-125" : "rotate-0 scale-100"
                         }`}
                     >
@@ -139,7 +143,7 @@ const Navbar = () => {
 
         {/* Mobile Menu Overlay */}
         <div
-            className={`md:hidden h-2/5 fixed inset-0 bg-[#030014] transition-all duration-300 ease-in-out ${
+            className={`md:hidden h-2/5 fixed inset-0 bg-[#01060d] transition-all duration-300 ease-in-out ${
                 isOpen
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-[-100%] pointer-events-none"
@@ -155,8 +159,8 @@ const Navbar = () => {
                             onClick={(e) => scrollToSection(e, item.href)}
                             className={`block px-4 py-3 text-lg font-medium transition-all duration-300 ease ${
                                 activeSection === item.href.substring(1)
-                                    ? "bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent font-semibold"
-                                    : "text-[#e2d3fd] hover:text-white"
+                                    ? "bg-gradient-to-r from-[#22d3ee] to-[#3b82f6] bg-clip-text text-transparent font-semibold"
+                                    : "text-[#cffafe] hover:text-white"
                             }`}
                             style={{
                                 transitionDelay: `${index * 100}ms`,

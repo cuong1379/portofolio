@@ -4,11 +4,13 @@ export default {
 	theme: {
 		extend: {
 			backdropBlur: {
-				sm: '4px',
-			  },
-			
-			
-		  },
+				sm: "4px",
+			},
+			fontFamily: {
+				orbitron: ['"Orbitron"', "sans-serif"],
+				hud: ['"Rajdhani"', "sans-serif"],
+			},
 		},
+	},
 	plugins: [],
-}
+};
