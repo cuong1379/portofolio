@@ -4,7 +4,7 @@ import { Lock, Send, ShieldCheck, Loader2, RotateCcw } from "lucide-react";
 
 // Messages are appended to Shawn's Google Sheet through an Apps Script web app (the "/exec" deployment URL).
 // Override at build time with VITE_INBOX_URL if the script is ever redeployed under a new URL.
-const ENDPOINT = import.meta.env.VITE_INBOX_URL || "__APPS_SCRIPT_EXEC_URL__";
+const ENDPOINT = import.meta.env.VITE_INBOX_URL || "https://script.google.com/macros/s/AKfycbz6IV1CT2a0ATDXPWp-aBi8J3pVOp6xI5pFf7IhpiyZoRoH4a8x73ucMTYpov9gVWjC/exec";
 const MAX = 1000;
 
 const Inbox = () => {
