@@ -148,11 +148,11 @@ const Home = () => {
           </motion.div>
 
           <motion.div {...fadeUp(0.9)} className="flex flex-wrap gap-4 pt-1">
-            <CTA href="#Portofolio" primary icon={ArrowRight}>
+            <CTA href="#Projects" primary icon={ArrowRight}>
               Projects
             </CTA>
-            <CTA href="#Contact" icon={Mail}>
-              Contact
+            <CTA href="#Inbox" icon={Mail}>
+              Secret Inbox
             </CTA>
           </motion.div>
 

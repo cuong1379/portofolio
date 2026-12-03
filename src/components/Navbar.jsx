@@ -9,8 +9,8 @@ const Navbar = () => {
     const navItems = [
         { href: "#Home", label: "Home" },
         { href: "#About", label: "About" },
-        { href: "#Portofolio", label: "Portofolio" },
-        { href: "#Contact", label: "Contact" },
+        { href: "#Projects", label: "Projects" },
+        { href: "#Inbox", label: "Inbox" },
     ];
 
     useEffect(() => {

@@ -9,6 +9,8 @@ export default {
 			fontFamily: {
 				orbitron: ['"Orbitron"', "sans-serif"],
 				hud: ['"Rajdhani"', "sans-serif"],
+				typewriter: ['"Special Elite"', '"Courier Prime"', "monospace"],
+				mono: ['"Courier Prime"', "ui-monospace", "monospace"],
 			},
 		},
 	},
