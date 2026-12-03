@@ -98,13 +98,13 @@ const HudRings = ({ charging }) => (
   </svg>
 );
 
-const ReactorStage = () => {
+const ReactorStage = ({ className = "w-full max-w-[640px]" }) => {
   const [charging, setCharging] = useState(false);
   const [webgl] = useState(() => (typeof window !== "undefined" ? hasWebGL() : false));
   const t = useTelemetry(charging);
 
   return (
-    <div className="relative w-full aspect-square max-w-[640px] mx-auto">
+    <div className={`relative aspect-square mx-auto ${className}`}>
       {/* backdrop glow */}
       <div
         className={`absolute inset-[12%] rounded-full bg-cyan-400/20 blur-[90px] transition-all duration-500 ${
