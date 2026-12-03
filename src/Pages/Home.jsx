@@ -16,7 +16,7 @@ const ROLES = [
   "Building autonomous LLM agents",
   "Shipping RAG pipelines to prod",
   "Turning models into products",
-  "Ex-Frontend. Now full-stack AI.",
+  "Teaching machines to think",
 ];
 const STACK = [
   "LLM Agents",
@@ -133,32 +133,22 @@ const BackTitle = () => {
       style={{ transform: `translate3d(${p.x * -30}px, ${p.y * -18}px, 0)` }}
       aria-hidden="true"
     >
-      <div className="giant-title font-orbitron font-black leading-[0.9] text-center text-[12.5vw] md:text-[13.5vw]">
-        <span className="block md:inline">AI</span>{" "}
-        <span className="block md:inline">ENGINEER</span>
+      <div className="giant-title font-orbitron font-black leading-[0.9] text-center text-[19vw] tracking-[0.04em]">
+        SHAWN
       </div>
-      <div className="mt-1 md:mt-3 flex items-center gap-4 self-end mr-[4vw] md:mr-[3.5vw] font-orbitron font-bold text-lg sm:text-3xl md:text-4xl tracking-[0.3em]">
-        <span className="h-px w-10 sm:w-24 bg-gradient-to-r from-transparent to-cyan-300/70" />
-        <span className="text-gradient-arc">PRO MAX</span>
-        <span className="h-px w-10 sm:w-24 bg-gradient-to-l from-transparent to-cyan-300/70" />
+      <div className="mt-2 w-full flex items-center justify-between px-[5vw] font-orbitron font-bold text-3xl lg:text-4xl tracking-[0.3em]">
+        <span className="flex items-center gap-4">
+          <span className="text-gradient-arc">AI ENGINEER</span>
+          <span className="h-px w-24 bg-gradient-to-r from-cyan-300/70 to-transparent" />
+        </span>
+        <span className="flex items-center gap-4">
+          <span className="h-px w-24 bg-gradient-to-l from-cyan-300/70 to-transparent" />
+          <span className="text-gradient-arc">PRO MAX</span>
+        </span>
       </div>
     </motion.div>
   );
 };
-
-const SideRail = ({ side, children }) => (
-  <div
-    className={`pointer-events-none absolute top-1/2 hidden xl:flex items-center gap-4 font-hud text-[11px] tracking-[0.5em] text-cyan-300/50 whitespace-nowrap ${
-      side === "left"
-        ? "left-8 -translate-x-1/2 -rotate-90 origin-center"
-        : "right-8 translate-x-1/2 rotate-90 origin-center"
-    }`}
-  >
-    <span className="h-px w-16 bg-cyan-300/30" />
-    {children}
-    <span className="h-px w-16 bg-cyan-300/30" />
-  </div>
-);
 
 // ---------------- Page ----------------
 const Home = () => {
@@ -171,9 +161,6 @@ const Home = () => {
     >
       {/* scanlines */}
       <div className="pointer-events-none absolute inset-0 z-30 scanlines opacity-[0.06]" />
-
-      <SideRail side="left">EX · FRONTEND ENGINEER</SideRail>
-      <SideRail side="right">NOW · BUILDING WITH LLMs</SideRail>
 
       {/* ===== Stage: giant title (back layer) + reactor (front layer) ===== */}
       <div className="relative flex-1 flex items-center justify-center pt-20 md:pt-16">
@@ -197,18 +184,20 @@ const Home = () => {
         <div className="mx-auto max-w-3xl flex flex-col items-center text-center gap-3">
           <motion.div
             {...fadeUp(0.5)}
-            className="font-hud text-sm sm:text-base tracking-[0.45em] text-cyan-300/80"
+            className="md:hidden font-hud text-sm tracking-[0.45em] text-cyan-300/80"
           >
-            HI, I&apos;M <span className="text-white font-bold">SHAWN</span>
+            HI, I&apos;M
           </motion.div>
           {/* on phones the giant back title is hidden, so the headline lives here */}
           <motion.h1
             {...fadeUp(0.55)}
             className="md:hidden font-orbitron font-black leading-none"
           >
-            <span className="giant-title block text-[13vw]">AI ENGINEER</span>
-            <span className="text-gradient-arc text-lg tracking-[0.35em]">
-              PRO MAX
+            <span className="giant-title block text-[20vw]">SHAWN</span>
+            <span className="mt-1 flex justify-center gap-3 text-gradient-arc text-base tracking-[0.3em]">
+              <span>AI ENGINEER</span>
+              <span className="text-cyan-300/40">·</span>
+              <span>PRO MAX</span>
             </span>
           </motion.h1>
 
@@ -224,14 +213,9 @@ const Home = () => {
 
           <motion.p
             {...fadeUp(0.7)}
-            className="max-w-2xl text-sm sm:text-base leading-relaxed text-slate-300/75"
+            className="max-w-2xl text-base sm:text-lg italic leading-relaxed text-slate-300/80"
           >
-            Forged as a{" "}
-            <span className="text-white font-medium">Frontend Engineer</span>,
-            upgraded to{" "}
-            <span className="text-cyan-300 font-medium">AI Engineer</span> —
-            shipping LLM agents, RAG pipelines and the interfaces that make them
-            feel like magic.
+            Apart from being handsome, there&apos;s nothing special about me. 😎
           </motion.p>
 
           <motion.div

@@ -92,9 +92,8 @@ const AboutPage = () => (
           <span className="block mt-2 text-white">Shawn</span>
         </motion.h3>
         <motion.p {...reveal(0.2)} className="text-base sm:text-lg text-slate-300/80 leading-relaxed">
-          Started out as a Frontend Engineer obsessed with pixel-perfect, buttery-smooth interfaces — then fell down
-          the AI rabbit hole and never came back. Today I build LLM-powered products end to end: agents, retrieval
-          pipelines, evals and the UI that makes it all feel effortless.
+          I&apos;m an AI Engineer who builds LLM-powered products end to end: agents, retrieval pipelines, evals and
+          the UI that makes it all feel effortless. Currently shipping Travas and EngBloom.
         </motion.p>
         <motion.p {...reveal(0.3)} className="text-base sm:text-lg text-slate-300/80 leading-relaxed">
           Off the keyboard you&apos;ll find me re-watching Marvel, smashing shuttlecocks, grinding at the gym, or
