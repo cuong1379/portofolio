@@ -2,8 +2,9 @@ import React, { memo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Lock, Send, ShieldCheck, Loader2, RotateCcw } from "lucide-react";
 
-// Messages are relayed to Shawn's mailbox through FormSubmit (same endpoint the old contact form used).
-const ENDPOINT = "https://formsubmit.co/ajax/nguyenvancuong1379@gmail.com";
+// Messages are appended to Shawn's Google Sheet through an Apps Script web app (the "/exec" deployment URL).
+// Override at build time with VITE_INBOX_URL if the script is ever redeployed under a new URL.
+const ENDPOINT = import.meta.env.VITE_INBOX_URL || "__APPS_SCRIPT_EXEC_URL__";
 const MAX = 1000;
 
 const Inbox = () => {
@@ -18,19 +19,15 @@ const Inbox = () => {
     if (honey) return setStatus("sent"); // bot filled the hidden field
     setStatus("sending");
     try {
+      // text/plain keeps this a "simple" CORS request: Apps Script cannot answer an OPTIONS preflight,
+      // so sending application/json would be blocked by the browser before it ever reached the sheet.
       const res = await fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: name.trim(),
-          message: message.trim(),
-          _subject: `📨 Secret Inbox — tin nhắn mới từ ${name.trim()}`,
-          _template: "table",
-          _captcha: "false",
-        }),
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ name: name.trim(), email: "", message: message.trim() }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.success === "false" || data.success === false) throw new Error(data.message || "failed");
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data || data.ok === false) throw new Error(data?.error || "failed");
       setStatus("sent");
       setName("");
       setMessage("");
