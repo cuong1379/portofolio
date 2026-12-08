@@ -136,14 +136,17 @@ const BackTitle = () => {
       <div className="giant-title font-orbitron font-black leading-[0.9] text-center text-[19vw] tracking-[0.04em]">
         SHAWN
       </div>
-      <div className="mt-2 w-full flex items-center justify-between px-[5vw] font-orbitron font-bold text-2xl lg:text-3xl tracking-[0.25em]">
-        <span className="flex items-center gap-4">
-          <span className="text-gradient-arc">CLAUDE ENGINEER</span>
-          <span className="h-px w-24 bg-gradient-to-r from-cyan-300/70 to-transparent" />
+      {/* both labels hug the reactor, mirrored around the centre */}
+      <div className="mt-2 w-full flex items-center whitespace-nowrap font-orbitron font-bold text-xl lg:text-2xl xl:text-3xl tracking-[0.25em]">
+        <span className="flex-1 flex items-center justify-end gap-4">
+          <span className="hidden xl:block h-px w-24 bg-gradient-to-l from-cyan-300/70 to-transparent" />
+          {/* negative margin cancels the trailing letter-spacing so both sides sit the same distance from centre */}
+          <span className="text-gradient-arc -mr-[0.25em]">CLAUDE ENGINEER</span>
         </span>
-        <span className="flex items-center gap-4">
-          <span className="h-px w-24 bg-gradient-to-l from-cyan-300/70 to-transparent" />
+        <span className="shrink-0 w-[calc(min(94vw,64svh)*0.62)] max-w-[510px]" />
+        <span className="flex-1 flex items-center justify-start gap-4">
           <span className="text-gradient-arc">PRO MAX</span>
+          <span className="hidden xl:block h-px w-24 bg-gradient-to-r from-cyan-300/70 to-transparent" />
         </span>
       </div>
     </motion.div>
