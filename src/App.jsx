@@ -12,7 +12,7 @@ import { AnimatePresence } from "framer-motion";
 
 const Footer = () => (
   <footer className="relative border-t border-cyan-300/10 py-6 text-center font-hud text-xs tracking-[0.3em] text-slate-500">
-    © {new Date().getFullYear()} SHAWN · AI ENGINEER · ARC CORE ONLINE
+    © {new Date().getFullYear()} SHAWN · CLAUDE ENGINEER · ARC CORE ONLINE
   </footer>
 );
 

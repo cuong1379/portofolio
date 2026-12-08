@@ -136,9 +136,9 @@ const BackTitle = () => {
       <div className="giant-title font-orbitron font-black leading-[0.9] text-center text-[19vw] tracking-[0.04em]">
         SHAWN
       </div>
-      <div className="mt-2 w-full flex items-center justify-between px-[5vw] font-orbitron font-bold text-3xl lg:text-4xl tracking-[0.3em]">
+      <div className="mt-2 w-full flex items-center justify-between px-[5vw] font-orbitron font-bold text-2xl lg:text-3xl tracking-[0.25em]">
         <span className="flex items-center gap-4">
-          <span className="text-gradient-arc">AI ENGINEER</span>
+          <span className="text-gradient-arc">CLAUDE ENGINEER</span>
           <span className="h-px w-24 bg-gradient-to-r from-cyan-300/70 to-transparent" />
         </span>
         <span className="flex items-center gap-4">
@@ -194,8 +194,8 @@ const Home = () => {
             className="md:hidden font-orbitron font-black leading-none"
           >
             <span className="giant-title block text-[20vw]">SHAWN</span>
-            <span className="mt-1 flex justify-center gap-3 text-gradient-arc text-base tracking-[0.3em]">
-              <span>AI ENGINEER</span>
+            <span className="mt-1 flex justify-center gap-2 text-gradient-arc text-[13px] tracking-[0.2em]">
+              <span>CLAUDE ENGINEER</span>
               <span className="text-cyan-300/40">·</span>
               <span>PRO MAX</span>
             </span>
